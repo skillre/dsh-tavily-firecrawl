@@ -5,6 +5,17 @@
   "type": "module",
   "main": "lib/index.js",
   "license": "MIT",
+  "keywords": [
+    "deepseek-harness",
+    "dsh",
+    "dsh-plugin",
+    "plugin",
+    "bundle",
+    "tavily",
+    "firecrawl",
+    "web-search",
+    "web-fetch"
+  ],
   "files": [
     "lib",
     "cordis.patch.yml",
