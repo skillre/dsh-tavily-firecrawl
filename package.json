@@ -2,7 +2,6 @@
   "name": "dsh-tavily-firecrawl",
   "description": "Tavily search + Firecrawl fetch providers for DeepSeek Harness (web capability seam, ctx.web)",
   "version": "0.1.0",
-  "private": true,
   "type": "module",
   "main": "lib/index.js",
   "license": "MIT",
