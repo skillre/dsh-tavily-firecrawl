@@ -1,0 +1,7 @@
+# Optional follow-up patch: make the standard-web preset (web_fetch enabled)
+# the default for new sessions. Only meaningful on web profiles that compose
+# the @deepseek-ai/dsh-agent-presets row. Apply after the main wiring patch:
+#   dsh web --patch ./tavily-firecrawl.patch.yml --patch ./enable-web-fetch-default.patch.yml
+- id: agent-presets
+  config:
+    default: standard-web

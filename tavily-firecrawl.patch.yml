@@ -1,0 +1,20 @@
+# dsh-tavily-firecrawl wiring patch (standalone overlay form).
+#
+# Same content as the bundle's cordis.patch.yml — use with --patch when the
+# package is already resolvable from the profile's node_modules but you do not
+# want to edit the profile's cordis.patch.yml:
+#   dsh web --patch ./tavily-firecrawl.patch.yml
+- insert:
+    - id: web-tavily-firecrawl
+      name: 'dsh-tavily-firecrawl'
+      config:
+        search:
+          searchDepth: advanced
+
+- id: web
+  config:
+    searchProvider: tavily
+    fetchProvider: firecrawl
+
+- id: web-search-deepseek
+  disabled: true

@@ -1,0 +1,17 @@
+# dsh-tavily-firecrawl bundle patch: register the Tavily search provider and
+# the Firecrawl fetch provider, pin web_search/web_fetch to them, and disable
+# the shipped DeepSeek native search so the two never fight over selection.
+- insert:
+    - id: web-tavily-firecrawl
+      name: 'dsh-tavily-firecrawl'
+      config:
+        search:
+          searchDepth: advanced
+
+- id: web
+  config:
+    searchProvider: tavily
+    fetchProvider: firecrawl
+
+- id: web-search-deepseek
+  disabled: true

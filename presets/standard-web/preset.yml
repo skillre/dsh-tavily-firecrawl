@@ -1,0 +1,3 @@
+name: 标准模式（Web 全功能）
+description: 功能完整的编码 Agent；在标准模式基础上启用 Firecrawl 抓取（web_fetch）。
+order: 2
