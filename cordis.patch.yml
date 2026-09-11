@@ -6,7 +6,10 @@
       name: 'dsh-tavily-firecrawl'
       config:
         search:
-          searchDepth: advanced
+          # Tavily bills 1 credit per search at `basic` and 2 at `advanced`;
+          # `basic` is the default because free plans are small. Switch to
+          # `advanced` here when deeper retrieval is worth the extra credit.
+          searchDepth: basic
 
 - id: web
   config:

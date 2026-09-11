@@ -1,10 +1,26 @@
 {
   "name": "dsh-tavily-firecrawl",
-  "description": "Tavily search + Firecrawl fetch providers for DeepSeek Harness (web capability seam, ctx.web)",
-  "version": "0.1.0",
+  "description": "Tavily search + Firecrawl fetch providers for DeepSeek Harness (web capability seam, ctx.web), with multi-key rotation",
+  "version": "0.2.0",
   "type": "module",
   "main": "lib/index.js",
   "license": "MIT",
+  "author": "skillre",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/skillre/dsh-tavily-firecrawl.git"
+  },
+  "homepage": "https://github.com/skillre/dsh-tavily-firecrawl#readme",
+  "bugs": {
+    "url": "https://github.com/skillre/dsh-tavily-firecrawl/issues"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "test": "node --test \"test/**/*.test.mjs\"",
+    "smoke": "node test/live-smoke.mjs"
+  },
   "keywords": [
     "deepseek-harness",
     "dsh",
@@ -14,11 +30,18 @@
     "tavily",
     "firecrawl",
     "web-search",
-    "web-fetch"
+    "web-fetch",
+    "multi-key",
+    "api-key-rotation"
   ],
   "files": [
     "lib",
+    "presets",
     "cordis.patch.yml",
+    "tavily-firecrawl.patch.yml",
+    "enable-web-fetch-default.patch.yml",
+    "install.sh",
+    "uninstall.sh",
     "README.md",
     "LICENSE"
   ],

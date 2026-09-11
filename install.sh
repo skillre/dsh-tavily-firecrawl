@@ -115,22 +115,28 @@ fi
 if [ ! -f "$DSH_HOME/.env" ]; then
   cat > "$DSH_HOME/.env" <<'EOF'
 # dsh-tavily-firecrawl: uncomment and fill in your keys, then restart dsh.
+# Several accounts increase the usable quota: the plural forms take a list
+# (separated by commas, semicolons, or newlines) that the plugin rotates over.
 #TAVILY_API_KEY=tvly-xxxx
 #FIRECRAWL_API_KEY=fc-xxxx
+#TAVILY_API_KEYS=tvly-aaaa,tvly-bbbb
+#FIRECRAWL_API_KEYS=fc-aaaa,fc-bbbb
 EOF
   chmod 600 "$DSH_HOME/.env"
   echo "==> created $DSH_HOME/.env (add your keys there)"
 else
-  echo "==> $DSH_HOME/.env exists — add TAVILY_API_KEY / FIRECRAWL_API_KEY if missing"
+  echo "==> $DSH_HOME/.env exists — add TAVILY_API_KEY / TAVILY_API_KEYS and FIRECRAWL_API_KEY / FIRECRAWL_API_KEYS if missing"
 fi
 
 cat <<EOF
 
 ==> Done. Next steps:
-  1. Add your API keys: TAVILY_API_KEY and FIRECRAWL_API_KEY in $DSH_HOME/.env
-     (or export them in your launch environment).
+  1. Add your API keys in $DSH_HOME/.env — TAVILY_API_KEY / FIRECRAWL_API_KEY,
+     or the plural TAVILY_API_KEYS / FIRECRAWL_API_KEYS to rotate several
+     accounts (comma-separated).
   2. Restart dsh (your usual dsh web command).
   3. web_search now uses Tavily. web_fetch (Firecrawl) is available in sessions
-     that run a preset with fetch: true — pick "standard-web" in Settings, or
-     re-run with --enable-fetch-default to make it the default for new sessions.
+     whose agent preset enables it — dsh >= 0.1.5 ships that by default; older
+     versions need the "standard-web" preset selected in Settings, or re-run
+     with --enable-fetch-default.
 EOF

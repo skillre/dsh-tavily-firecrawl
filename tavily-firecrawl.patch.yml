@@ -9,7 +9,8 @@
       name: 'dsh-tavily-firecrawl'
       config:
         search:
-          searchDepth: advanced
+          # 1 credit per search; `advanced` costs 2.
+          searchDepth: basic
 
 - id: web
   config:
